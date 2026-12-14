@@ -22,3 +22,5 @@ pillow
 
 librosa
 resemblyzer
+python-dotenv
+opencv-python-headless<5

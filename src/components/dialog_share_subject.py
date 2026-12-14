@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 
 import segno
@@ -6,7 +7,7 @@ import io
 
 @st.dialog("Share Class Link")
 def share_subject_dialog(subject_name, subject_code):
-    app_domain = "snapclass-main.streamlit.app"
+    app_domain = os.getenv("APP_DOMAIN", "http://localhost:8501").rstrip("/")
     join_url = f"{app_domain}/?join-code={subject_code}"
 
     st.header("Scan to Join")

@@ -3,7 +3,6 @@ import streamlit as st
 from src.ui.base_layout import style_background_dashboard, style_base_layout
 
 from src.components.header import header_dashboard
-from src.components.footer import footer_dashboard
 from PIL import Image
 import numpy as np
 from src.pipelines.face_pipeline import predict_attendance, get_face_embeddings, train_classifier
@@ -65,12 +64,13 @@ def student_dashboard():
         sid = sub['subject_id']
 
 
-        stats = stats_map.get(sid,{"total":0, "attended": 0} )
-        def unenroll_button():
-                if st.button("Unenroll from tihs course", type='tertiary', width='stretch', icon=':material/delete_forever:'):
-                    unenroll_student_to_subject(student_id, sid)
-                    st.toast(f'Unenrolled from {sub['name']} successfully!')
-                    st.rerun()
+        stats = stats_map.get(sid, {"total": 0, "attended": 0})
+
+        def unenroll_button(subject_id=sid, subject_name=sub['name']):
+            if st.button("Unenroll from this course", key=f"unenroll_{subject_id}", type='tertiary', width='stretch', icon=':material/delete_forever:'):
+                unenroll_student_to_subject(student_id, subject_id)
+                st.toast(f"Unenrolled from {subject_name} successfully!")
+                st.rerun()
 
         with cols[i % 2]:
 
@@ -84,7 +84,6 @@ def student_dashboard():
                 ],
                 footer_callback=unenroll_button
             )
-    footer_dashboard()
 
 
 def student_screen():
@@ -182,7 +181,3 @@ def student_screen():
 
                 else:
                     st.warning('Please enter your name!')
-
-
-        
-    footer_dashboard()
